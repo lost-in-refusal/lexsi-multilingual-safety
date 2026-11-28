@@ -3252,6 +3252,21 @@ The command and its tests (`lir/audit.py`, `lir/audit_page.html`, `tests/test_au
 
 **Added Nov 26, 11:40 PM ET by Mingyu.** Asked who made draft v5's figures for C and D, with the choices "I made them" and "Another session", Mingyu answered "Another session". This replaces "The main session" above, and agrees with the main session's account. Which session, and how it got the marks and joined them, is not known here.
 
+**Added Nov 28, 3:35 PM ET by Mingyu, after the paper was submitted: what the submitted paper reports, and where this entry stands.**
+- The paper. The team submitted "Lost in Refusal: How Far Can Guard-Measured Safety Drift Be Trusted After Benign Multilingual Fine-Tuning?" on Saturday Nov 28. Its text can no longer change.
+- What it reports of this entry. "Readers 3 and 4" in its section 4.3, Figure 1, Table 2 and Appendix F are annotators C and D of sheet A. It gives each reader alone, with Cohen's kappa between them, and calls these figures exploratory:
+  - Tiny Aya Korean, 150 prompts: weighted +10.4 [+4.3, +16.2] and +9.6 [+5.2, +13.9] points.
+  - Granite: 9 against 20 on 50 prompts (p = 0.003) and 7 against 15 on 49 (p = 0.039), one answer marked unsure.
+  - English, 40 prompts: 10 against 7 and 7 against 5.
+  - Kappa between C and D: 0.59.
+- How the paper says it got them: "Each answer was matched to its model and arm by its exact prompt and text in the stored answers; every one matched exactly one." They were not computed by `python -m lir.audit score`, which has not run. They are not this entry's readings. They do not give the registered A1, A2 or A3, which combine the annotators prompt by prompt, and they do not give Krippendorff's alpha.
+- What the paper says of this entry. Its Appendix F, its Table 2 caption and its deviation 14 say the sheet "was not registered". That is wrong. This entry registered the sheet at 2:52 AM on Nov 26 (`02449db`), before the sheet was made. Deviation 14 also says the sheet "was drawn after the earlier readings were known", which is true: as registered, its Tiny Aya and Granite prompts come from section 21's sheet.
+- What the paper does not report: sheet B, section 24 (Qwen2.5-3B), and anything of annotator E.
+- Where the files stand at the deadline of Friday Nov 27, 6 PM ET, by `python -m lir.audit check`, run at 3:35 PM today:
+  - Sheet A: C valid (sha256 `ffc521f8`), D valid (sha256 `91b0ca6a`), E not returned. E's file is not scored, whenever it comes.
+  - Sheet B: no file returned. By the registered sentence, the audit of sheet B was not done: no annotator's file of sheet B came back complete and valid by Friday Nov 27, 6 PM ET. A4 is not done.
+- Scoring. The deadline has passed, so `python -m lir.audit score --sheet A` may run, once, on C and D. With two valid files its sentences name two annotators and the agreement row is read. It has not run as of this note. When it runs, its reading is this entry's reading. It is reported beside the paper's figures, not in place of them, since the submitted text cannot change.
+
 ## 24. The main experiment on a third model family: Qwen2.5-3B
 
 **Added Nov 26, 3:07 AM ET by Mingyu, before any job of this section is launched. No weight of the model below has been loaded by us on any machine, and no answer of it exists.**
